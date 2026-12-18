@@ -1,59 +1,31 @@
 name: C/C++ CI
-# This file is not intended to run on schedule. For scheduled update, see UpdateEmscripten(Forward).yml
 on:
-  push:
-    branches:
-    - "main"
-    paths:
-    - "data/userData.json"
-  workflow_dispatch:
-
+  push: null
+  workflow_dispatch: null
 jobs:
   sync_with_upstream:
     permissions:
       contents: write
     runs-on: ubuntu-latest
     name: Sync main with upstream latest
-
     steps:
-    # Step 1: run a standard checkout action, provided by github
     - name: Checkout main
       uses: actions/checkout@v3
-
-  # # REQUIRED step
-  #   # Step 2: run the sync action
-  #   - name: Sync upstream changes
-  #     id: sync
-  #     uses: aormsby/Fork-Sync-With-Upstream-action@v3.4
-  #     with:
-  #       target_sync_branch: multiguest
-  #       # REQUIRED 'target_repo_token' exactly like this!
-  #       target_repo_token: ${{ secrets.GITHUB_TOKEN }}
-  #       upstream_sync_branch: main
-  #       upstream_sync_repo: hjenryin/BCJH-Metropolis
-  #       upstream_pull_args: '--allow-unrelated-histories --no-rebase -s recursive -Xours'
-    
-  #   - name: OnFailure
-  #     if: failure()
-  #     run: sh assets/failure.sh
-
-   
   buildTest:
     permissions:
       contents: write
     runs-on: ubuntu-latest
     needs: sync_with_upstream
-
     steps:
     - uses: actions/checkout@v3
     - name: update
       run: sh assets/checkUpdate.sh
     - name: commit
       uses: stefanzweifel/git-auto-commit-action@v4
-      with: 
-        commit_message: 自动拉取图鉴网数据并更新规则
-        file_pattern: "data/data.min.json"
+      with:
+        commit_message: "\u81EA\u52A8\u62C9\u53D6\u56FE\u9274\u7F51\u6570\u636E\u5E76\u66F4\u65B0\u89C4\
+          \u5219"
+        file_pattern: data/data.min.json
         skip_dirty_check: false
-
     - name: buildTest
       run: sh assets/run.sh
